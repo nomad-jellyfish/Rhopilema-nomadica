@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New HTML File</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Local fonts: put your .woff/.woff2/.ttf/.otf files in the fonts/ folder -->
+    <!-- Preload converted .woff2 fonts for faster first paint -->
+    <link rel="preload" href="fonts/ABCConnect-Nail-Trial.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/Blackout%202%20AM.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/Franchise-Free-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/Artifakt%20Element%20Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/Artifakt%20Element%20Italic.woff2" as="font" type="font/woff2" crossorigin>
+  </head>
+  <body>
+    <!-- Main image: rotates 90° on phones/portrait via CSS -->
+    <div class="image-wrap">
+      <img class="main-image" src="header google form-min.jpg" alt="Main header image">
+    </div>
+
+
+    <!-- Background audio (drop your file into audio/ folder as audio/my-track.mp3) -->
+    <audio id="bg-audio" src="audio/my-track.mp3" preload="auto" loop></audio>
+    <script src="audio/player.js" defer></script>
+  </body>
+</html>

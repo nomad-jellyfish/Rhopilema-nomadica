@@ -1,0 +1,212 @@
+/* Local fonts template and usage
+   1) Put your font files in the `fonts/` folder (project root)
+   2) If you only have .ttf/.otf, convert to .woff2 for best web performance.
+   3) Copy the @font-face blocks below and update family names/filenames as needed.
+*/
+
+/* ---------- ABCConnect (provided: ABCConnect-Nail-Trial.otf) ---------- */
+@font-face {
+  font-family: 'ABCConnect';
+  src: url('fonts/ABCConnect-Nail-Trial.woff2') format('woff2'),
+       url('fonts/ABCConnect-Nail-Trial.woff') format('woff'),
+       url('fonts/ABCConnect-Nail-Trial.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Blackout (provided: "Blackout 2 AM.ttf") ---------- */
+@font-face {
+  font-family: 'Blackout';
+  src: url('fonts/Blackout%202%20AM.woff2') format('woff2'),
+       url('fonts/Blackout%202%20AM.woff') format('woff'),
+       url('fonts/Blackout 2 AM.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Franchise (provided: Franchise-Free-Bold.otf) ---------- */
+@font-face {
+  font-family: 'Franchise';
+  src: url('fonts/Franchise-Free-Bold.woff2') format('woff2'),
+       url('fonts/Franchise-Free-Bold.woff') format('woff'),
+       url('fonts/Franchise-Free-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Artifakt Element (Regular + Italic) ---------- */
+@font-face {
+  font-family: 'Artifakt Element';
+  src: url('fonts/Artifakt%20Element%20Regular.woff2') format('woff2'),
+       url('fonts/Artifakt%20Element%20Regular.woff') format('woff'),
+       url('fonts/Artifakt Element Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Artifakt Element';
+  src: url('fonts/Artifakt%20Element%20Italic.woff2') format('woff2'),
+       url('fonts/Artifakt%20Element%20Italic.woff') format('woff'),
+       url('fonts/Artifakt Element Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- SourceCodePro Font Faces ---------- */
+@font-face {
+  font-family: 'SourceCodePro';
+  src: url('fonts/SourceCodePro-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SourceCodePro';
+  src: url('fonts/SourceCodePro-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SourceCodePro';
+  src: url('fonts/SourceCodePro-ExtraLight.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* CSS variables for easy use */
+:root {
+  --ff-body: 'ABCConnect', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --ff-heading: 'Blackout', Georgia, 'Times New Roman', serif;
+  --ff-franchise: 'Franchise', 'Blackout', Georgia, 'Times New Roman', serif;
+  --ff-artifakt: 'Artifakt Element', var(--ff-body);
+  --ff-sourcecode: 'SourceCodePro', 'Courier New', monospace;
+  --color-bg: #0f1d2e;
+  --color-text: #fffdf5;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--ff-sourcecode);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sample-heading { font-family: var(--ff-heading); }
+.sample-note { color: #444; font-size: 0.95rem; }
+.franchise { font-family: var(--ff-franchise); font-weight: 700; }
+.artifakt { font-family: var(--ff-artifakt); }
+
+/* ========== Explanation Page Styles ========== */
+.explanation-container {
+  max-width: 1100px;
+  padding: 1.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.explanation-text-top {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.postcard-cta {
+  font-family: var(--ff-sourcecode);
+  font-weight: 200;
+  font-size: clamp(0.65rem, 1.2vw, 0.85rem);
+  color: #fffdf5;
+  opacity: 1;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.explanation-image-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1rem 0;
+  width: 100%;
+}
+
+.image-container {
+  position: relative;
+  display: inline-block;
+}
+
+.explanation-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 90vw;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.image-hotspots {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  z-index: 10;
+  pointer-events: all;
+  overflow: visible;
+}
+
+.hotspot {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  pointer-events: auto;
+  position: relative;
+  overflow: visible;
+}
+
+.hotspot:hover {
+  transform: scale(1.25);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.explanation-text-bottom {
+  margin-top: 2rem;
+  text-align: left;
+  width: calc(100vw - 6rem);
+  padding-left: 3rem;
+  padding-right: 3rem;
+  align-self: flex-start;
+  margin-left: calc(-50vw + 50%);
+}
+
+.explanation-text-bottom p {
+  font-family: var(--ff-sourcecode);
+  font-weight: 300;
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  line-height: 1.5;
+  margin: 0 0 1rem;
+  opacity: 0.95;
+}

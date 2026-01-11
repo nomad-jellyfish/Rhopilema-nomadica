@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archive - Rhopilema Nomadica</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="filter-controls">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="text">Textual evidences</button>
+    <button class="filter-btn" data-filter="image">Visual evidences</button>
+  </div>
+
+  <div class="archive-container">
+    <div class="archive-card card-blank">
+    </div>
+
+    <div class="archive-card card-image-only">
+      <div class="card-image-wrapper">
+        <img src="Sophia Nazarova iNaturalist 2.jpeg" alt="Archive card image" class="card-image">
+      </div>
+    </div>
+
+    <div class="archive-card">
+      <div class="card-image-wrapper">
+        <img src="Rhopilema-nomadica-photo-Shevy-Rothman-2048x1536.jpg" alt="Archive card image" class="card-image">
+      </div>
+      <div class="card-content">
+        <p>Photo by Shevy Rothman (Project Manaia, Marine research expeditions)</p>
+      </div>
+    </div>
+
+    <div class="archive-card card-text-only">
+      <div class="card-content">
+        <p>"In general, jellyfish in Egyptian waters do not pose a serious danger to humans, and it is necessary to educate children not to touch them and avoid carrying them."<br>- Ministry of Environment statement<br>About the spread of jellyfish on the Egyptian Mediterranean coast<br>28/6/2017</p>
+      </div>
+    </div>
+
+    <div class="archive-card card-blank">
+    </div>
+
+    <div class="archive-card card-blank">
+    </div>
+
+    <div class="archive-card card-blank">
+    </div>
+
+    <div class="archive-card card-blank">
+    </div>
+
+    <div class="archive-card card-blank">
+    </div>
+
+    <div class="archive-card card-blank">
+    </div>
+
+    <div class="archive-card card-blank">
+    </div>
+
+    <div class="archive-card card-blank">
+    </div>
+
+    <div class="archive-card card-blank">
+    </div>
+
+    <div class="archive-card card-blank">
+    </div>
+
+    <div class="archive-card card-blank">
+    </div>
+  </div>
+
+  <audio id="bg-audio" src="audio/industrial-port-BGM.mp3" preload="auto" loop></audio>
+  <script src="audio/player.js"></script>
+  <script>
+    // Filter functionality
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.archive-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Update active button
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+
+        // Filter cards
+        cards.forEach(card => {
+          if (filter === 'all') {
+            card.classList.remove('hidden');
+          } else if (filter === 'text') {
+            if (card.classList.contains('card-text-only')) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          } else if (filter === 'image') {
+            if (card.classList.contains('card-image-only') || (!card.classList.contains('card-text-only') && !card.classList.contains('card-blank') && card.querySelector('.card-image-wrapper'))) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
